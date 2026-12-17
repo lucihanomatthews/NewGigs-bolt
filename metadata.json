@@ -1,0 +1,11 @@
+{
+  "name": "GeoPulse: OpenStreetMap & Location Explorer",
+  "description": "An interactive OpenStreetMap application featuring live geolocation, place search, custom markers, route planning, offline storage, and AI-powered local recommendations.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

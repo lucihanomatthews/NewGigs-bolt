@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user account and identity verification progress record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID of the account owner."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Full display name of the user.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the user.",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional contact phone number.",
+          "maxLength": 40
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["email", "google"],
+          "description": "Authentication provider used during sign up."
+        },
+        "hasSelfie": {
+          "type": "boolean",
+          "description": "Whether the user has captured their face selfie."
+        },
+        "hasIdDocument": {
+          "type": "boolean",
+          "description": "Whether the user has uploaded an ID document."
+        },
+        "acceptedTerms": {
+          "type": "boolean",
+          "description": "Whether the user accepted terms and conditions."
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": ["none", "under_review", "verified"],
+          "description": "Current identity verification review state."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "phone",
+        "authProvider",
+        "hasSelfie",
+        "hasIdDocument",
+        "acceptedTerms",
+        "reviewStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserAccount"
+      },
+      "description": "Private user account and verification metadata documents keyed by Firebase Auth UID."
+    }
+  }
+}
